@@ -29,7 +29,15 @@ function removeTask(tasks, index) {
  tasks.splice(index, 1);
  return tasks;
 }
+
+// Compte les tâches qui restent à faire.
+function countRemaining(tasks) {
+ return tasks.filter(function (task) {
+ return !task.done;
+ }).length;
+}
+
 // Rend les fonctions disponibles pour les tests (Node.js)
 if (typeof module !== "undefined") {
- module.exports = { defaultTasks, addTask, toggleTask, removeTask };
+ module.exports = { defaultTasks, addTask, toggleTask, removeTask, countRemaining };
 }
